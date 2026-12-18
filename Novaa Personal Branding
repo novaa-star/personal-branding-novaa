@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVAA — A Little World of Creativity and Dreams</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display / Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ocean: {
+                            deep: '#0F2C4C',      // Deep Ocean Blue
+                            mid: '#1E4A73',       // Ocean Mid Blue
+                            baby: '#B8D8EE',      // Soft Baby Blue
+                            mist: '#E6F2FA',      // Softest Water Mist
+                        },
+                        cream: '#FAF6F0',         // Editorial Cream Background
+                        dusty: '#E8B8C0',         // Dusty Pink Accent
+                        dustyDark: '#C98A95',     // Deeper Dusty Pink for text/hover
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Editorial Background Texture */
+        body {
+            background-color: #FAF6F0;
+            background-image: radial-gradient(rgba(15, 44, 76, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #0F2C4C;
+            overflow-x: hidden;
+        }
+
+        /* Polaroid & Washi Tape Effect */
+        .polaroid {
+            background: #FFFFFF;
+            padding: 12px 12px 36px 12px;
+            box-shadow: 0 12px 30px -10px rgba(15, 44, 76, 0.14), 0 4px 10px -4px rgba(15, 44, 76, 0.08);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+        }
+        .polaroid:hover {
+            transform: rotate(0deg) translateY(-6px) scale(1.02) !important;
+            box-shadow: 0 22px 40px -12px rgba(15, 44, 76, 0.2);
+            z-index: 20;
+        }
+        .washi-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 86px;
+            height: 26px;
+            background: rgba(232, 184, 192, 0.65);
+            backdrop-filter: blur(2px);
+            border-left: 2px dashed rgba(255,255,255,0.6);
+            border-right: 2px dashed rgba(255,255,255,0.6);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+            z-index: 15;
+        }
+        .washi-tape-blue {
+            background: rgba(184, 216, 238, 0.72);
+        }
+
+        /* Subtle Floating Animation for Decorative SVGs */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        .animate-float-gentle {
+            animation: floatGentle 4.5s ease-in-out infinite;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Wavy Editorial Divider / Banner */
+        .wave-banner {
+            border-radius: 42% 58% 45% 55% / 18% 22% 18% 22%;
+        }
+        @media (min-width: 768px) {
+            .wave-banner {
+                border-radius: 26% 74% 31% 69% / 38% 30% 42% 35%;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B8D8EE;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0F2C4C;
+        }
+
+        /* Moodboard Hover Card */
+        .mood-card {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .mood-card:hover {
+            transform: translateY(-5px) scale(1.03);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-dusty selection:text-ocean-deep">
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-ocean-deep/10 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between">
+            <!-- Brand Wordmark -->
+            <a href="#home" class="font-sans font-extrabold text-xl md:text-2xl tracking-tight text-ocean-deep flex items-center gap-2 group">
+                <span>NOVAA<span class="text-dustyDark group-hover:text-ocean-baby transition-colors">.</span></span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-widest text-ocean-deep/80">
+                <a href="#about" class="hover:text-ocean-deep relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-dustyDark hover:after:w-full after:transition-all">About</a>
+                <a href="#hobbies" class="hover:text-ocean-deep relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-dustyDark hover:after:w-full after:transition-all">Hobbies</a>
+                <a href="#skills" class="hover:text-ocean-deep relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-dustyDark hover:after:w-full after:transition-all">Skills</a>
+                <a href="#loves" class="hover:text-ocean-deep relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-dustyDark hover:after:w-full after:transition-all">Things I Love</a>
+                <a href="#contact" class="px-5 py-2.5 rounded-full bg-ocean-deep text-cream hover:bg-ocean-mid transition-colors shadow-sm">Contact</a>
+            </nav>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-ocean-deep hover:bg-ocean-baby/30 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-ocean-deep/10 px-6 py-4 space-y-3 shadow-lg">
+            <a href="#about" class="block py-2 text-sm font-bold uppercase tracking-wider text-ocean-deep/80 hover:text-ocean-deep">About</a>
+            <a href="#hobbies" class="block py-2 text-sm font-bold uppercase tracking-wider text-ocean-deep/80 hover:text-ocean-deep">Hobbies</a>
+            <a href="#skills" class="block py-2 text-sm font-bold uppercase tracking-wider text-ocean-deep/80 hover:text-ocean-deep">Skills</a>
+            <a href="#loves" class="block py-2 text-sm font-bold uppercase tracking-wider text-ocean-deep/80 hover:text-ocean-deep">Things I Love</a>
+            <a href="#contact" class="block py-2 text-sm font-bold uppercase tracking-wider text-dustyDark">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 1. HOME / HERO SECTION ==================== -->
+        <section id="home" class="relative pt-12 pb-20 md:pt-20 md:pb-28 px-5 sm:px-8 max-w-6xl mx-auto">
+            <!-- Decorative Floating Whale Outline (Top Right Background) -->
+            <div class="hidden lg:block absolute top-8 right-1/3 opacity-20 pointer-events-none animate-float-slow">
+                <svg width="110" height="60" viewBox="0 0 120 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 38C18 22 38 14 62 14C86 14 98 28 102 36C106 32 112 24 116 20C115 28 112 36 108 40C112 43 116 47 118 50C111 49 105 46 101 42C94 50 76 54 54 54C32 54 18 46 18 38Z" stroke="#0F2C4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="38" cy="36" r="2.2" fill="#0F2C4C"/>
+                    <path d="M52 10C52 5 46 2 44 5" stroke="#B8D8EE" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M56 10C58 4 64 2 66 5" stroke="#B8D8EE" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Left Typography Column (Editorial Collage Style) -->
+                <div class="lg:col-span-7 relative z-10 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ocean-baby/40 text-ocean-deep text-xs font-bold tracking-widest uppercase mb-6">
+                        <span class="w-2 h-2 rounded-full bg-dustyDark animate-pulse"></span>
+                        Personal Portfolio • 2026
+                    </div>
+
+                    <h1 class="font-sans font-extrabold text-4xl sm:text-5xl md:text-6xl tracking-tight text-ocean-deep leading-none mb-2">
+                        HELLO, I’M
+                    </h1>
+                    <div class="font-serif italic font-bold text-6xl sm:text-7xl md:text-[6.2rem] leading-[0.9] text-ocean-mid mb-6 tracking-tight">
+                        Novaa<span class="text-dustyDark">!</span>
+                    </div>
+
+                    <p class="font-serif italic text-2xl sm:text-3xl text-ocean-deep/90 mb-5">
+                        A Little World of <span class="underline decoration-dusty decoration-4 underline-offset-4">Creativity</span> and Dreams.
+                    </p>
+
+                    <p class="font-sans text-sm sm:text-base text-ocean-deep/75 max-w-lg mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Siswi kelas XII jurusan <strong>Manajemen Perkantoran</strong> di <strong>SMK Al Hadi Bandung</strong>. Menjelajahi kreativitas, seni, literasi, dan ketenangan dunia laut.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                        <a href="#about" class="px-7 py-3.5 rounded-full bg-ocean-deep text-cream font-semibold text-sm hover:bg-ocean-mid transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2">
+                            Explore My World
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                        </a>
+                        <a href="#loves" class="px-7 py-3.5 rounded-full bg-white border border-ocean-deep/15 text-ocean-deep font-semibold text-sm hover:bg-ocean-mist transition-all shadow-sm hover:-translate-y-0.5">
+                            View Moodboard ✨
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Polaroid Collage Column -->
+                <div class="lg:col-span-5 relative flex justify-center items-center py-6">
+                    <!-- Decorative Star/Wave Shape Behind Polaroid (inspired by reference blue cross) -->
+                    <div class="absolute -top-2 -left-2 sm:left-4 w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-ocean-baby/70 rotate-12 -z-0"></div>
+                    <div class="absolute -bottom-4 -right-2 sm:right-6 w-28 h-28 rounded-full bg-dusty/50 -z-0"></div>
+
+                    <!-- Decorative Little Flower Doodle -->
+                    <svg class="absolute -right-2 top-1/3 w-10 h-10 text-dustyDark animate-float-gentle z-20" viewBox="0 0 40 40" fill="none">
+                        <path d="M20 6C22 12 28 12 34 14C28 18 28 24 30 30C24 26 18 28 12 32C14 26 10 20 6 16C12 16 18 12 20 6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                        <circle cx="20" cy="19" r="3" fill="#B8D8EE" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+
+                    <!-- Polaroid Card -->
+                    <div class="polaroid relative w-72 sm:w-80 rotate-2 rounded-sm z-10">
+                        <div class="washi-tape"></div>
+                        <div class="aspect-[4/5] w-full overflow-hidden bg-ocean-mist rounded-sm relative">
+                            <img 
+                                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" 
+                                alt="Ocean Dreamy Aesthetic for Novaa" 
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x750/B8D8EE/0F2C4C?text=NOVAA';"
+                            >
+                            <!-- Soft overlay tag inside image -->
+                            <div class="absolute bottom-3 left-3 bg-white/85 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-bold tracking-wider text-ocean-deep">
+                                🐋 OCEAN & DREAMS
+                            </div>
+                        </div>
+                        <div class="pt-4 text-center">
+                            <p class="font-serif italic text-xl text-ocean-deep">“Hello, I’m Novaa”</p>
+                            <p class="font-sans text-[10px] uppercase tracking-widest text-ocean-deep/50 mt-0.5">SMK Al Hadi Bandung • XII MP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtle Wave Line Divider -->
+            <div class="mt-16 md:mt-24 w-full overflow-hidden opacity-40">
+                <svg class="w-full h-6 text-ocean-mid" viewBox="0 0 1200 40" fill="none" preserveAspectRatio="none">
+                    <path d="M0 20 Q 150 0, 300 20 T 600 20 T 900 20 T 1200 20" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ==================== 2. ABOUT ME SECTION ==================== -->
+        <section id="about" class="py-16 md:py-24 px-5 sm:px-8 max-w-6xl mx-auto reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Visual Polaroid Collage -->
+                <div class="lg:col-span-5 relative flex justify-center order-2 lg:order-1">
+                    <!-- Decorative Dusty Pink Semi-circle -->
+                    <div class="absolute -left-4 bottom-4 w-40 h-40 rounded-full bg-dusty/50 -z-0"></div>
+                    <!-- Decorative LEGO Brick SVG -->
+                    <div class="absolute -top-6 right-8 bg-ocean-baby/80 rounded-md px-3 py-2 shadow-sm flex gap-1.5 rotate-6 z-20" title="LEGO-inspired accent">
+                        <span class="w-3 h-3 rounded-full bg-white/70 shadow-inner"></span>
+                        <span class="w-3 h-3 rounded-full bg-white/70 shadow-inner"></span>
+                        <span class="w-3 h-3 rounded-full bg-white/70 shadow-inner"></span>
+                    </div>
+
+                    <div class="polaroid relative w-72 sm:w-80 -rotate-2 rounded-sm z-10">
+                        <div class="washi-tape washi-tape-blue"></div>
+                        <div class="aspect-[4/3] overflow-hidden bg-ocean-mist rounded-sm">
+                            <img 
+                                src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80" 
+                                alt="Calm ocean waves" 
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x450/0F2C4C/FAF6F0?text=Ocean+Vibes';"
+                            >
+                        </div>
+                        <div class="pt-4 px-2 flex justify-between items-center">
+                            <span class="font-serif italic text-lg text-ocean-deep">Nature & imagination</span>
+                            <span class="text-lg">🌊</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Text Content -->
+                <div class="lg:col-span-7 order-1 lg:order-2">
+                    <p class="font-sans text-xs font-bold uppercase tracking-[0.2em] text-ocean-mid mb-3">
+                        01 / About Me
+                    </p>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-ocean-deep leading-tight mb-6">
+                        A curious mind with an <span class="italic font-semibold text-ocean-mid">ocean</span> heart.
+                    </h2>
+
+                    <!-- Main English Introduction -->
+                    <blockquote class="font-sans text-base sm:text-lg text-ocean-deep/85 leading-relaxed bg-white/80 p-6 sm:p-8 rounded-2xl border border-ocean-deep/10 shadow-sm mb-8 relative">
+                        <span class="absolute -top-4 left-6 font-serif text-6xl text-dusty leading-none">“</span>
+                        Hello! I'm Novaa. A student of SMK Al Hadi Bandung, majoring in Office Management. I'm someone who loves exploring creativity, learning new things, and expressing myself through art and writing. I enjoy discovering beautiful things around me, especially those related to nature, the ocean, and imagination.
+                    </blockquote>
+
+                    <!-- Indonesian Identity Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="bg-ocean-mist/80 border border-ocean-baby rounded-xl p-4 text-center sm:text-left">
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-ocean-mid mb-1">Nama</p>
+                            <p class="font-serif font-bold text-lg text-ocean-deep">Novaa</p>
+                        </div>
+                        <div class="bg-ocean-mist/80 border border-ocean-baby rounded-xl p-4 text-center sm:text-left col-span-2 sm:col-span-1">
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-ocean-mid mb-1">Sekolah</p>
+                            <p class="font-sans font-semibold text-xs text-ocean-deep leading-snug">SMK Al Hadi Bandung</p>
+                        </div>
+                        <div class="bg-ocean-mist/80 border border-ocean-baby rounded-xl p-4 text-center sm:text-left">
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-ocean-mid mb-1">Kelas</p>
+                            <p class="font-serif font-bold text-lg text-ocean-deep">XII (12)</p>
+                        </div>
+                        <div class="bg-ocean-mist/80 border border-ocean-baby rounded-xl p-4 text-center sm:text-left col-span-2 sm:col-span-1">
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-ocean-mid mb-1">Jurusan</p>
+                            <p class="font-sans font-semibold text-xs text-ocean-deep leading-snug">Manajemen Perkantoran</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. MY HOBBIES SECTION ==================== -->
+        <section id="hobbies" class="py-16 md:py-24 px-5 sm:px-8 max-w-6xl mx-auto reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <p class="font-sans text-xs font-bold uppercase tracking-[0.2em] text-ocean-mid mb-2">
+                        02 / My Hobbies
+                    </p>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-ocean-deep leading-tight">
+                        Things that bring me <span class="italic font-semibold text-dustyDark">joy.</span>
+                    </h2>
+                </div>
+                <p class="text-sm text-ocean-deep/70 max-w-sm">
+                    Aktivitas favorit yang menemani hari-hariku untuk terus berkarya, bercerita, dan merasa tenang.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Hobby 1: Swimming -->
+                <div class="group bg-white rounded-3xl p-6 border border-ocean-deep/10 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-2xl bg-ocean-mist flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                        <span class="text-3xl">🏊‍♀️</span>
+                    </div>
+                    <h3 class="font-serif font-bold text-2xl text-ocean-deep mb-1">Swimming</h3>
+                    <p class="text-xs font-bold uppercase tracking-widest text-ocean-mid mb-3">Berenang</p>
+                    <p class="text-sm text-ocean-deep/70 leading-relaxed">
+                        Merasakan kebebasan di dalam air dan menjaga kebugaran tubuh dengan berbagai gaya renang.
+                    </p>
+                    <div class="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-ocean-baby/30 group-hover:scale-150 transition-transform duration-500"></div>
+                </div>
+
+                <!-- Hobby 2: Drawing -->
+                <div class="group bg-white rounded-3xl p-6 border border-ocean-deep/10 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-2xl bg-dusty/30 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:-rotate-3 transition-transform">
+                        <span class="text-3xl">🎨</span>
+                    </div>
+                    <h3 class="font-serif font-bold text-2xl text-ocean-deep mb-1">Drawing</h3>
+                    <p class="text-xs font-bold uppercase tracking-widest text-dustyDark mb-3">Menggambar</p>
+                    <p class="text-sm text-ocean-deep/70 leading-relaxed">
+                        Menuangkan imajinasi, warna-warna lembut, dan ide visual ke atas kertas maupun media digital.
+                    </p>
+                    <div class="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-dusty/25 group-hover:scale-150 transition-transform duration-500"></div>
+                </div>
+
+                <!-- Hobby 3: Reading -->
+                <div class="group bg-white rounded-3xl p-6 border border-ocean-deep/10 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-2xl bg-ocean-mist flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                        <span class="text-3xl">📖</span>
+                    </div>
+                    <h3 class="font-serif font-bold text-2xl text-ocean-deep mb-1">Reading</h3>
+                    <p class="text-xs font-bold uppercase tracking-widest text-ocean-mid mb-3">Membaca</p>
+                    <p class="text-sm text-ocean-deep/70 leading-relaxed">
+                        Menyelami dunia baru melalui lembaran novel dan cerita yang memperluas wawasan serta rasa empati.
+                    </p>
+                    <div class="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-ocean-baby/30 group-hover:scale-150 transition-transform duration-500"></div>
+                </div>
+
+                <!-- Hobby 4: Writing Short Stories -->
+                <div class="group bg-white rounded-3xl p-6 border border-ocean-deep/10 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-2xl bg-dusty/30 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:-rotate-3 transition-transform">
+                        <span class="text-3xl">✍️</span>
+                    </div>
+                    <h3 class="font-serif font-bold text-2xl text-ocean-deep mb-1">Writing Stories</h3>
+                    <p class="text-xs font-bold uppercase tracking-widest text-dustyDark mb-3">Menulis Cerpen</p>
+                    <p class="text-sm text-ocean-deep/70 leading-relaxed">
+                        Merangkai kata-kata menjadi cerita pendek yang personal, hangat, dan penuh imajinasi.
+                    </p>
+                    <div class="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-dusty/25 group-hover:scale-150 transition-transform duration-500"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. MY SKILLS SECTION ==================== -->
+        <section id="skills" class="py-16 md:py-24 px-5 sm:px-8 max-w-6xl mx-auto reveal">
+            <div class="bg-ocean-deep text-cream rounded-[2.5rem] p-8 sm:p-12 md:p-16 relative overflow-hidden shadow-xl">
+                <!-- Decorative Wave SVG Inside Card -->
+                <svg class="absolute bottom-0 right-0 w-72 h-72 opacity-10 pointer-events-none" viewBox="0 0 200 200" fill="none">
+                    <circle cx="150" cy="150" r="90" stroke="#B8D8EE" stroke-width="20"/>
+                    <circle cx="150" cy="150" r="50" stroke="#E8B8C0" stroke-width="10"/>
+                </svg>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5">
+                        <p class="font-sans text-xs font-bold uppercase tracking-[0.2em] text-ocean-baby mb-3">
+                            03 / My Skills
+                        </p>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-white leading-tight mb-4">
+                            Growing skills with <span class="italic text-dusty">purpose.</span>
+                        </h2>
+                        <p class="text-sm text-ocean-mist/80 leading-relaxed">
+                            Perpaduan kemampuan praktis dari jurusan Manajemen Perkantoran, olahraga, serta komunikasi interpersonal yang baik.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Skill 1 -->
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-6 hover:bg-white/15 transition-colors group">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-2xl">🏊</span>
+                                <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-ocean-baby/20 text-ocean-baby">Sport</span>
+                            </div>
+                            <h3 class="font-serif font-bold text-xl text-white mb-1">Swimming Skills</h3>
+                            <p class="text-xs sm:text-sm text-ocean-mist/80 leading-relaxed">
+                                Mampu berenang menggunakan berbagai gaya.
+                            </p>
+                        </div>
+
+                        <!-- Skill 2 -->
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-6 hover:bg-white/15 transition-colors group">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-2xl">💻</span>
+                                <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-dusty/25 text-dusty">Tech</span>
+                            </div>
+                            <h3 class="font-serif font-bold text-xl text-white mb-1">Computer Skills</h3>
+                            <p class="text-xs sm:text-sm text-ocean-mist/80 leading-relaxed">
+                                Mampu mengoperasikan komputer dengan baik.
+                            </p>
+                        </div>
+
+                        <!-- Skill 3 -->
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-6 hover:bg-white/15 transition-colors group">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-2xl">💬</span>
+                                <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-ocean-baby/20 text-ocean-baby">Soft Skill</span>
+                            </div>
+                            <h3 class="font-serif font-bold text-xl text-white mb-1">Communication</h3>
+                            <p class="text-xs sm:text-sm text-ocean-mist/80 leading-relaxed">
+                                Mampu berkomunikasi dengan baik dan jelas.
+                            </p>
+                        </div>
+
+                        <!-- Skill 4 -->
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-6 hover:bg-white/15 transition-colors group">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-2xl">🤝</span>
+                                <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-dusty/25 text-dusty">Collaboration</span>
+                            </div>
+                            <h3 class="font-serif font-bold text-xl text-white mb-1">Teamwork</h3>
+                            <p class="text-xs sm:text-sm text-ocean-mist/80 leading-relaxed">
+                                Mampu bekerja sama dalam tim secara efektif.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. THINGS I LOVE (MOODBOARD) ==================== -->
+        <section id="loves" class="py-16 md:py-24 px-5 sm:px-8 max-w-6xl mx-auto reveal">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="font-sans text-xs font-bold uppercase tracking-[0.2em] text-ocean-mid mb-2">
+                    04 / Things I Love
+                </p>
+                <h2 class="font-serif text-4xl sm:text-5xl text-ocean-deep leading-tight mb-3">
+                    A little <span class="italic font-semibold text-ocean-mid">moodboard</span> of my soul.
+                </h2>
+                <p class="text-sm text-ocean-deep/70">
+                    Kumpulan hal-hal kecil yang selalu berhasil membuat hariku terasa lebih hangat dan penuh inspirasi.
+                </p>
+            </div>
+
+            <!-- Editorial Moodboard Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
+                <!-- 1. Flowers -->
+                <div class="mood-card group relative rounded-2xl overflow-hidden aspect-square bg-white shadow-sm border border-ocean-deep/10">
+                    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=80" alt="Flowers" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x400/E8B8C0/0F2C4C?text=Flowers';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ocean-deep/75 via-transparent to-transparent flex items-end p-4">
+                        <span class="font-serif font-bold text-lg text-white">Flowers 🌷</span>
+                    </div>
+                </div>
+
+                <!-- 2. LEGO -->
+                <div class="mood-card group relative rounded-2xl overflow-hidden aspect-square bg-ocean-baby/40 shadow-sm border border-ocean-deep/10 flex flex-col items-center justify-center p-4 text-center">
+                    <!-- Custom LEGO-inspired Decorative Block -->
+                    <div class="bg-ocean-mid rounded-xl p-4 shadow-md mb-3 group-hover:rotate-6 transition-transform">
+                        <div class="grid grid-cols-2 gap-2">
+                            <span class="w-5 h-5 rounded-full bg-ocean-baby shadow-inner"></span>
+                            <span class="w-5 h-5 rounded-full bg-ocean-baby shadow-inner"></span>
+                            <span class="w-5 h-5 rounded-full bg-dusty shadow-inner"></span>
+                            <span class="w-5 h-5 rounded-full bg-dusty shadow-inner"></span>
+                        </div>
+                    </div>
+                    <span class="font-serif font-bold text-xl text-ocean-deep">LEGO 🧩</span>
+                    <span class="text-[10px] uppercase tracking-widest text-ocean-deep/60 mt-1">Build & Imagine</span>
+                </div>
+
+                <!-- 3. Coffee -->
+                <div class="mood-card group relative rounded-2xl overflow-hidden aspect-square bg-white shadow-sm border border-ocean-deep/10">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=80" alt="Coffee" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x400/FAF6F0/0F2C4C?text=Coffee';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ocean-deep/75 via-transparent to-transparent flex items-end p-4">
+                        <span class="font-serif font-bold text-lg text-white">Coffee ☕</span>
+                    </div>
+                </div>
+
+                <!-- 4. Whale -->
+                <div class="mood-card group relative rounded-2xl overflow-hidden aspect-square bg-ocean-deep shadow-sm border border-ocean-deep/10 flex flex-col items-center justify-center p-4 text-center">
+                    <svg class="w-24 h-14 mb-3 text-ocean-baby group-hover:scale-110 transition-transform" viewBox="0 0 120 65" fill="none">
+                        <path d="M18 38C18 22 38 14 62 14C86 14 98 28 102 36C106 32 112 24 116 20C115 28 112 36 108 40C112 43 116 47 118 50C111 49 105 46 101 42C94 50 76 54 54 54C32 54 18 46 18 38Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="38" cy="36" r="2.5" fill="currentColor"/>
+                    </svg>
+                    <span class="font-serif font-bold text-xl text-white">Whale 🐋</span>
+                    <span class="text-[10px] uppercase tracking-widest text-ocean-baby/80 mt-1">Gentle Giant</span>
+                </div>
+
+                <!-- 5. Sea -->
+                <div class="mood-card group relative rounded-2xl overflow-hidden aspect-square bg-white shadow-sm border border-ocean-deep/10">
+                    <img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=500&q=80" alt="Sea" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x400/1E4A73/FFFFFF?text=Sea';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ocean-deep/75 via-transparent to-transparent flex items-end p-4">
+                        <span class="font-serif font-bold text-lg text-white">Sea 🌊</span>
+                    </div>
+                </div>
+
+                <!-- 6. Movies -->
+                <div class="mood-card group relative rounded-2xl overflow-hidden aspect-square bg-dusty/35 shadow-sm border border-ocean-deep/10 flex flex-col items-center justify-center p-4 text-center">
+                    <span class="text-5xl mb-3 group-hover:scale-110 transition-transform">🎬</span>
+                    <span class="font-serif font-bold text-xl text-ocean-deep">Movies 🎬</span>
+                    <span class="text-[10px] uppercase tracking-widest text-ocean-deep/60 mt-1">Comfort Cinema</span>
+                </div>
+
+                <!-- 7. Korean Dramas -->
+                <div class="mood-card group relative rounded-2xl overflow-hidden aspect-square bg-ocean-mist shadow-sm border border-ocean-deep/10 flex flex-col items-center justify-center p-4 text-center">
+                    <span class="text-5xl mb-3 group-hover:scale-110 transition-transform">📺</span>
+                    <span class="font-serif font-bold text-xl text-ocean-deep leading-tight">Korean Dramas</span>
+                    <span class="text-[10px] uppercase tracking-widest text-ocean-mid mt-1">Late Night Stories</span>
+                </div>
+
+                <!-- 8. Novel Books -->
+                <div class="mood-card group relative rounded-2xl overflow-hidden aspect-square bg-white shadow-sm border border-ocean-deep/10">
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=500&q=80" alt="Novel Books" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x400/B8D8EE/0F2C4C?text=Novel+Books';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ocean-deep/75 via-transparent to-transparent flex items-end p-4">
+                        <span class="font-serif font-bold text-lg text-white">Novel Books 📚</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. MY PERSONAL QUOTE SECTION ==================== -->
+        <section class="py-16 md:py-24 px-5 sm:px-8 max-w-4xl mx-auto text-center reveal">
+            <div class="relative py-12 px-6 sm:px-12 border-y border-ocean-deep/15">
+                <div class="text-3xl text-dustyDark mb-4">✦</div>
+                <blockquote class="font-serif italic text-3xl sm:text-4xl md:text-5xl text-ocean-deep leading-snug mb-6">
+                    "Life is a collection of little moments, dreams, and stories waiting to be written."
+                </blockquote>
+                <p class="font-sans text-xs font-bold uppercase tracking-[0.25em] text-ocean-mid">
+                    — Novaa
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 7. CONTACT SECTION (EDITORIAL WAVE BANNER) ==================== -->
+        <section id="contact" class="py-12 pb-20 px-5 sm:px-8 max-w-6xl mx-auto reveal">
+            <div class="wave-banner bg-ocean-baby/75 px-8 py-14 sm:px-16 sm:py-16 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left shadow-sm relative overflow-hidden">
+                <!-- Subtle Decorative Whale Tail -->
+                <svg class="hidden md:block absolute -right-6 -bottom-6 w-36 h-36 text-ocean-deep/10 pointer-events-none" viewBox="0 0 120 65" fill="currentColor">
+                    <path d="M18 38C18 22 38 14 62 14C86 14 98 28 102 36C106 32 112 24 116 20C115 28 112 36 108 40C112 43 116 47 118 50C111 49 105 46 101 42C94 50 76 54 54 54C32 54 18 46 18 38Z"/>
+                </svg>
+
+                <div class="relative z-10">
+                    <p class="font-sans text-xs font-bold uppercase tracking-[0.2em] text-ocean-deep/70 mb-2">
+                        05 / Contact
+                    </p>
+                    <h2 class="font-sans font-bold text-2xl sm:text-3xl text-ocean-deep mb-1">
+                        Thank you for visiting my little world!
+                    </h2>
+                    <p class="font-serif italic text-2xl sm:text-3xl text-ocean-mid">
+                        Let’s stay connected and share stories.
+                    </p>
+                </div>
+
+                <div class="relative z-10 flex flex-wrap justify-center gap-3">
+                    <button onclick="openToast('Terima kasih sudah berkunjung ke dunia kecil Novaa! 🐋✨')" class="px-8 py-3.5 rounded-full bg-white text-ocean-deep font-bold text-xs uppercase tracking-widest hover:bg-ocean-deep hover:text-cream transition-all shadow-md hover:-translate-y-0.5 flex items-center gap-2">
+                        Say Hello <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-ocean-deep/10 py-8 px-5 sm:px-8 max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-bold uppercase tracking-widest text-ocean-deep/60">
+        <p>Made with creativity & ocean dreams 🤍</p>
+        <p>© 2026 NOVAA • SMK Al Hadi Bandung</p>
+    </footer>
+
+    <!-- ==================== CUSTOM TOAST MESSAGE BOX (NO alert()) ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-ocean-deep text-cream px-6 py-3.5 rounded-full shadow-2xl text-sm font-medium flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth Scroll Reveal Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Custom Toast Notification
+        let toastTimeout;
+        function openToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
